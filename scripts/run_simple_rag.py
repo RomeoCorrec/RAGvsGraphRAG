@@ -26,7 +26,7 @@ from src.config import (
 )
 from src.corpus import build_corpus
 from src.gemini_client import GeminiClient
-from src.simple_rag import SimpleRAG
+from src.simpleRAG import SimpleRAG
 from src.evaluation import evaluate_retrieval, format_metrics_table
 
 
@@ -166,6 +166,7 @@ def main():
             "rag_answer": result.answer,
             "retrieved_pubids": result.retrieved_pubids,
             "retrieved_indices": result.retrieved_indices,
+            "retrieved_texts": result.retrieved_texts,  # ← ajout
             "scores": result.scores,
             "hit_at_top_k": item.pubid in result.retrieved_pubids
         })
